@@ -5,6 +5,7 @@
 
 using namespace std;
 
+// Add Employee
 void EmployeeManager::addEmployee()
 {
     if (employeeCount >= 100)
@@ -35,6 +36,7 @@ void EmployeeManager::addEmployee()
     cout << "\nEmployee added successfully!\n";
 }
 
+// Display Employees
 void EmployeeManager::displayEmployees()
 {
     if (employeeCount == 0)
@@ -52,7 +54,108 @@ void EmployeeManager::displayEmployees()
         cout << "Name: " << employees[i].name << endl;
         cout << "Position: " << employees[i].position << endl;
         cout << "Salary: " << employees[i].salary << " EUR" << endl;
-
-        cout << "-----------------------------------\n";
     }
+}
+
+// Search Employee
+void EmployeeManager::searchEmployee()
+{
+    int searchID;
+
+    cout << "\nEnter Employee ID to search: ";
+    cin >> searchID;
+
+    for (int i = 0; i < employeeCount; i++)
+    {
+        if (employees[i].id == searchID)
+        {
+            cout << "\nEmployee Found!\n";
+            cout << "ID: " << employees[i].id << endl;
+            cout << "Name: " << employees[i].name << endl;
+            cout << "Position: " << employees[i].position << endl;
+            cout << "Salary: " << employees[i].salary << " EUR\n";
+            return;
+        }
+    }
+
+    cout << "\nEmployee not found!\n";
+}
+
+// Update Employee
+void EmployeeManager::updateEmployee()
+{
+    int searchID;
+
+    cout << "\nEnter Employee ID to update: ";
+    cin >> searchID;
+
+    for (int i = 0; i < employeeCount; i++)
+    {
+        if (employees[i].id == searchID)
+        {
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+            cout << "Enter New Name: ";
+            getline(cin, employees[i].name);
+
+            cout << "Enter New Position: ";
+            getline(cin, employees[i].position);
+
+            cout << "Enter New Salary: ";
+            cin >> employees[i].salary;
+
+            cout << "\nEmployee updated successfully!\n";
+            return;
+        }
+    }
+
+    cout << "\nEmployee not found!\n";
+}
+
+// Delete Employee
+void EmployeeManager::deleteEmployee()
+{
+    int searchID;
+
+    cout << "\nEnter Employee ID to delete: ";
+    cin >> searchID;
+
+    for (int i = 0; i < employeeCount; i++)
+    {
+        if (employees[i].id == searchID)
+        {
+            for (int j = i; j < employeeCount - 1; j++)
+            {
+                employees[j] = employees[j + 1];
+            }
+
+            employeeCount--;
+
+            cout << "\nEmployee deleted successfully!\n";
+            return;
+        }
+    }
+
+    cout << "\nEmployee not found!\n";
+}
+
+// Calculate Average Salary
+void EmployeeManager::calculateAverageSalary()
+{
+    if (employeeCount == 0)
+    {
+        cout << "\nNo employees available!\n";
+        return;
+    }
+
+    double totalSalary = 0;
+
+    for (int i = 0; i < employeeCount; i++)
+    {
+        totalSalary += employees[i].salary;
+    }
+
+    double averageSalary = totalSalary / employeeCount;
+
+    cout << "\nAverage Salary: " << averageSalary << " EUR\n";
 }
