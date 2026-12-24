@@ -1,97 +1,61 @@
 # Employee Management System
 
-A console-based employee management application written in C++ for the Basic
-Software Tools (Veglat Bazë Softuerike) course at the University of Prishtina,
-FIEK. Employee records are kept in memory while the program is running.
+A C++20 console application for managing employee records. Built for **Veglat Bazë Softuerike** at the University of Prishtina, FIEK.
 
-## Features
+## Project at a glance
 
-- Add an employee with an ID, name, position, and salary
-- Display all employees
-- Search for an employee by ID
-- Update an employee's name, position, and salary
-- Delete an employee by ID
-- Calculate the average salary of the employees currently in memory
-- Navigate the operations through a menu; choose `0` to exit
-- Require positive, unique employee IDs and finite, non-negative salaries
+The program stores up to 100 employees in a fixed-size array. Each record contains an ID, name, position and salary in EUR. Records exist in memory for the current session.
+
+| Menu | Operation | Behavior |
+| --- | --- | --- |
+| 1 | Add employee | Checks capacity and requires a positive, unique ID |
+| 2 | Display employees | Lists the active records |
+| 3 | Search employee | Finds a record by ID |
+| 4 | Update employee | Updates name, position and salary |
+| 5 | Delete employee | Removes a record and shifts remaining records |
+| 6 | Calculate average salary | Calculates the mean of active salaries |
+| 0 | Exit | Ends the session |
+
+## Build and run
+
+1. Install Visual Studio 2022 **17.13 or later** with **Desktop development with C++**, MSVC **v143** and a Windows SDK.
+2. Open `EmployeeManagementSystem.slnx` using **File > Open > Project/Solution**.
+3. Select **Debug | x64** and choose **Build > Rebuild Solution**.
+4. Press **Ctrl+F5** to run. Enter a menu number and follow the prompts.
+
+The project targets C++20 and requires no third-party libraries. See the [testing notes](docs/testing.md) for the verification performed and the remaining Visual Studio 2022 check.
 
 ## Project structure
 
-```text
+~~~text
+EmployeeManagementSystem.slnx
 EmployeeManagementSystem/
-  Employee.h                          Employee data structure
-  Employee.cpp                        Empty and not included in the project
-  EmployeeManager.h                   EmployeeManager declarations and storage
-  EmployeeManager.cpp                 Employee operations and input handling
-  EmployeeManagementSystem.cpp        Program entry point and menu
-  EmployeeManagementSystem.vcxproj    Visual Studio C++ project
+  Employee.h                      Employee record
+  Employee.cpp                    Empty placeholder, excluded from the build
+  EmployeeManager.h               Array, count and function declarations
+  EmployeeManager.cpp             Operations and input validation
+  EmployeeManagementSystem.cpp   Entry point and menu
+  EmployeeManagementSystem.vcxproj
   EmployeeManagementSystem.vcxproj.filters
-EmployeeManagementSystem.slnx         Visual Studio solution
-```
+docs/
+  flowcharts.md                   Seven program flowcharts
+  testing.md                      Test results and manual checklist
+~~~
 
-`Employee.cpp` is currently empty and is not listed as a source file in the
-Visual Studio project. Removing it from the repository would not affect the
-build; it is retained here only to describe the checked-in layout accurately.
+## Documentation
 
-## Prerequisites
+- [System and function flowcharts](docs/flowcharts.md)
+- [Testing notes and manual checklist](docs/testing.md)
+- [GitHub collaboration guide](docs/github-workflow.md)
 
-- Windows and Visual Studio with the **Desktop development with C++** workload
-- A Visual Studio installation that supports the project's configured solution
-  and C++ platform toolset (see [Checking Visual Studio compatibility](#checking-visual-studio-2022-compatibility))
+## GitHub collaboration
 
-The project is configured for C++20. No third-party libraries are required.
+The project history includes [PR #2](https://github.com/Diar2008-coder/EmployeeManagementSystem/pull/2) and [PR #4](https://github.com/Diar2008-coder/EmployeeManagementSystem/pull/4), both merged into `master`.
 
-## Build and run in Visual Studio
+For future changes, update your local copy, create a focused branch, commit with a descriptive message and push it. Open a pull request, ask a teammate to review the change, address feedback and merge after approval. Each teammate should use their own account for their actual contributions and reviews.
 
-1. Clone or download this repository.
-2. Open `EmployeeManagementSystem.slnx` in Visual Studio.
-3. Select the `EmployeeManagementSystem` project and a configuration such as
-   `Debug | x64`.
-4. Build the solution with **Build > Build Solution** (or `Ctrl+Shift+B`).
-5. Run without the debugger using **Debug > Start Without Debugging** (or
-   `Ctrl+F5`).
-6. Enter a menu number to use an operation; enter `0` to exit.
+## Course
 
-If Visual Studio reports that the solution format or platform toolset is
-unsupported or missing, follow the compatibility check below rather than
-silently changing the project settings.
-
-## Checking Visual Studio 2022 compatibility
-
-The project targets C++20 with the MSVC v143 platform toolset and
-VCProjectVersion 17.0. Use Visual Studio 2022 with the Desktop development
-with C++ workload, the MSVC v143 x64/x86 build tools, and a Windows SDK.
-For .slnx support, use Visual Studio 2022 version 17.13 or later.
-
-1. Check the installed version under **Help > About Microsoft Visual Studio**.
-2. Open `EmployeeManagementSystem.slnx` using **File > Open > Project/Solution**.
-3. In project **Properties > Configuration Properties > General**, confirm
-   **Platform Toolset** is `Visual Studio 2022 (v143)`.
-4. Select **Debug | x64**, then use **Build > Rebuild Solution**.
-5. Run with `Ctrl+F5` and check all six menu operations.
-
-A successful build with another Visual Studio version does not establish
-compatibility with Visual Studio 2022. Verify on the target installation.
-
-## GitHub collaboration workflow
-
-Use the following workflow for real team contributions; do not claim a review
-or contribution unless it happened:
-
-1. Update the local `master` branch with `git pull origin master`.
-2. Create a focused branch, for example
-   `git switch -c feature/input-validation`.
-3. Make one coherent change and commit it with a descriptive message, such as
-   `Add validation for employee salary`.
-4. Push the branch with
-   `git push -u origin feature/input-validation`.
-5. Open a Pull Request targeting `master`. Describe the change and how it was
-   tested.
-6. Ask another team member to review the code. Address feedback and push any
-   follow-up commits to the same branch.
-7. After approval, merge the PR into `master` using the team's agreed merge
-   method. Pull the updated `master` before beginning the next change.
-
-Each student should use their own GitHub account for their actual work and
-reviews. Keep commits and PR descriptions truthful and specific to the changes
-made.
+- University of Prishtina, Faculty of Electrical and Computer Engineering (FIEK)
+- Course: Veglat Bazë Softuerike
+- Professor: Prof. Ass. Dr. Besmir Sejdiu
