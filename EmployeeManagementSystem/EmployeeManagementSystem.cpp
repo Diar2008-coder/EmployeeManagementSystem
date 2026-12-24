@@ -1,5 +1,6 @@
-
 #include <iostream>
+#include <sstream>
+#include <string>
 #include "EmployeeManager.h"
 
 using namespace std;
@@ -7,7 +8,7 @@ using namespace std;
 int main()
 {
     EmployeeManager manager;
-    int choice;
+    int choice = -1;
 
     do
     {
@@ -24,7 +25,20 @@ int main()
         cout << "====================================\n";
 
         cout << "Choose an option: ";
-        cin >> choice;
+        string input;
+        if (!getline(cin >> ws, input))
+        {
+            cout << "\nInput ended. Exiting program.\n";
+            break;
+        }
+
+        istringstream parsedInput(input);
+        if (!(parsedInput >> choice) || !(parsedInput >> ws).eof())
+        {
+            choice = -1;
+            cout << "\nInvalid input! Enter a menu number.\n";
+            continue;
+        }
 
         switch (choice)
         {

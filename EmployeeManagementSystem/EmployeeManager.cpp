@@ -1,9 +1,61 @@
-
 #include <iostream>
+#include <cmath>
 #include <limits>
+#include <sstream>
+#include <string>
 #include "EmployeeManager.h"
 
 using namespace std;
+
+namespace
+{
+bool readPositiveId(int& id, const char* prompt)
+{
+    while (true)
+    {
+        string input;
+        cout << prompt;
+        if (!(cin >> input))
+        {
+            return false;
+        }
+
+        istringstream parsedInput(input);
+        if ((parsedInput >> id) &&
+            parsedInput.peek() == char_traits<char>::eof() && id > 0)
+        {
+            return true;
+        }
+
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input. Enter a positive whole-number ID.\n";
+    }
+}
+
+bool readSalary(double& salary, const char* prompt)
+{
+    while (true)
+    {
+        string input;
+        cout << prompt;
+        if (!(cin >> input))
+        {
+            return false;
+        }
+
+        istringstream parsedInput(input);
+        if ((parsedInput >> salary) &&
+            parsedInput.peek() == char_traits<char>::eof() &&
+            salary >= 0.0 && std::isfinite(salary))
+        {
+            return true;
+        }
+
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input. Enter a finite, non-negative numeric salary.\n";
+    }
+}
+}
 
 // Add Employee
 void EmployeeManager::addEmployee()
@@ -16,19 +68,49 @@ void EmployeeManager::addEmployee()
 
     Employee newEmployee;
 
-    cout << "\nEnter Employee ID: ";
-    cin >> newEmployee.id;
+    while (true)
+    {
+        if (!readPositiveId(newEmployee.id, "\nEnter Employee ID: "))
+        {
+            return;
+        }
+
+        bool duplicateId = false;
+        for (int i = 0; i < employeeCount; i++)
+        {
+            if (employees[i].id == newEmployee.id)
+            {
+                duplicateId = true;
+                break;
+            }
+        }
+
+        if (!duplicateId)
+        {
+            break;
+        }
+
+        cout << "An employee with that ID already exists. Enter a unique ID.\n";
+    }
 
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
     cout << "Enter Employee Name: ";
-    getline(cin, newEmployee.name);
+    if (!getline(cin, newEmployee.name))
+    {
+        return;
+    }
 
     cout << "Enter Employee Position: ";
-    getline(cin, newEmployee.position);
+    if (!getline(cin, newEmployee.position))
+    {
+        return;
+    }
 
-    cout << "Enter Employee Salary: ";
-    cin >> newEmployee.salary;
+    if (!readSalary(newEmployee.salary, "Enter Employee Salary: "))
+    {
+        return;
+    }
 
     employees[employeeCount] = newEmployee;
     employeeCount++;
@@ -61,9 +143,10 @@ void EmployeeManager::displayEmployees()
 void EmployeeManager::searchEmployee()
 {
     int searchID;
-
-    cout << "\nEnter Employee ID to search: ";
-    cin >> searchID;
+    if (!readPositiveId(searchID, "\nEnter Employee ID to search: "))
+    {
+        return;
+    }
 
     for (int i = 0; i < employeeCount; i++)
     {
@@ -85,9 +168,10 @@ void EmployeeManager::searchEmployee()
 void EmployeeManager::updateEmployee()
 {
     int searchID;
-
-    cout << "\nEnter Employee ID to update: ";
-    cin >> searchID;
+    if (!readPositiveId(searchID, "\nEnter Employee ID to update: "))
+    {
+        return;
+    }
 
     for (int i = 0; i < employeeCount; i++)
     {
@@ -95,14 +179,30 @@ void EmployeeManager::updateEmployee()
         {
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
+            string newName;
+            string newPosition;
+            double newSalary;
+
             cout << "Enter New Name: ";
-            getline(cin, employees[i].name);
+            if (!getline(cin, newName))
+            {
+                return;
+            }
 
             cout << "Enter New Position: ";
-            getline(cin, employees[i].position);
+            if (!getline(cin, newPosition))
+            {
+                return;
+            }
 
-            cout << "Enter New Salary: ";
-            cin >> employees[i].salary;
+            if (!readSalary(newSalary, "Enter New Salary: "))
+            {
+                return;
+            }
+
+            employees[i].name = newName;
+            employees[i].position = newPosition;
+            employees[i].salary = newSalary;
 
             cout << "\nEmployee updated successfully!\n";
             return;
@@ -116,9 +216,10 @@ void EmployeeManager::updateEmployee()
 void EmployeeManager::deleteEmployee()
 {
     int searchID;
-
-    cout << "\nEnter Employee ID to delete: ";
-    cin >> searchID;
+    if (!readPositiveId(searchID, "\nEnter Employee ID to delete: "))
+    {
+        return;
+    }
 
     for (int i = 0; i < employeeCount; i++)
     {
