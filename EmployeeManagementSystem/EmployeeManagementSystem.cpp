@@ -1,5 +1,5 @@
-
 #include <iostream>
+#include <limits>
 #include "EmployeeManager.h"
 
 using namespace std;
@@ -7,7 +7,7 @@ using namespace std;
 int main()
 {
     EmployeeManager manager;
-    int choice;
+    int choice = -1;
 
     do
     {
@@ -24,7 +24,20 @@ int main()
         cout << "====================================\n";
 
         cout << "Choose an option: ";
-        cin >> choice;
+        if (!(cin >> choice))
+        {
+            if (cin.eof())
+            {
+                cout << "\nInput ended. Exiting program.\n";
+                break;
+            }
+
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            choice = -1;
+            cout << "\nInvalid input! Enter a menu number.\n";
+            continue;
+        }
 
         switch (choice)
         {
