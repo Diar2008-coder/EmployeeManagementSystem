@@ -1,5 +1,6 @@
 #include <iostream>
-#include <limits>
+#include <sstream>
+#include <string>
 #include "EmployeeManager.h"
 
 using namespace std;
@@ -24,16 +25,16 @@ int main()
         cout << "====================================\n";
 
         cout << "Choose an option: ";
-        if (!(cin >> choice))
+        string input;
+        if (!getline(cin >> ws, input))
         {
-            if (cin.eof())
-            {
-                cout << "\nInput ended. Exiting program.\n";
-                break;
-            }
+            cout << "\nInput ended. Exiting program.\n";
+            break;
+        }
 
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        istringstream parsedInput(input);
+        if (!(parsedInput >> choice) || !(parsedInput >> ws).eof())
+        {
             choice = -1;
             cout << "\nInvalid input! Enter a menu number.\n";
             continue;

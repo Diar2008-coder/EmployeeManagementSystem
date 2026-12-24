@@ -37,7 +37,7 @@ build; it is retained here only to describe the checked-in layout accurately.
 
 - Windows and Visual Studio with the **Desktop development with C++** workload
 - A Visual Studio installation that supports the project's configured solution
-  and C++ platform toolset (see [Checking Visual Studio compatibility](#checking-visual-studio-compatibility))
+  and C++ platform toolset (see [Checking Visual Studio compatibility](#checking-visual-studio-2022-compatibility))
 
 The project is configured for C++20. No third-party libraries are required.
 
@@ -56,34 +56,22 @@ If Visual Studio reports that the solution format or platform toolset is
 unsupported or missing, follow the compatibility check below rather than
 silently changing the project settings.
 
-## Checking Visual Studio compatibility
+## Checking Visual Studio 2022 compatibility
 
-The checked-in project currently declares `VCProjectVersion` `18.0` and
-`PlatformToolset` `v145` for its Debug and Release configurations. These are
-not the usual Visual Studio 2022 project/toolset settings (`17.x` / `v143`).
-Do not assume the project can be built by Visual Studio 2022 just because it
-opens or because it built with another Visual Studio installation.
+The project targets C++20 with the MSVC v143 platform toolset and
+VCProjectVersion 17.0. Use Visual Studio 2022 with the Desktop development
+with C++ workload, the MSVC v143 x64/x86 build tools, and a Windows SDK.
+For .slnx support, use Visual Studio 2022 version 17.13 or later.
 
-To check the intended machine:
+1. Check the installed version under **Help > About Microsoft Visual Studio**.
+2. Open `EmployeeManagementSystem.slnx` using **File > Open > Project/Solution**.
+3. In project **Properties > Configuration Properties > General**, confirm
+   **Platform Toolset** is `Visual Studio 2022 (v143)`.
+4. Select **Debug | x64**, then use **Build > Rebuild Solution**.
+5. Run with `Ctrl+F5` and check all six menu operations.
 
-1. In Visual Studio, use **Help > About Microsoft Visual Studio** to confirm
-   the installed version.
-2. Open `EmployeeManagementSystem.slnx`. Note any solution-format or project
-   load/upgrade prompts; do not accept a project upgrade unless the team has
-   agreed to keep that change.
-3. Right-click the project and select **Properties**. For each configuration
-   and platform in **Configuration Manager**, check **Configuration
-   Properties > General > Platform Toolset**. The project file currently
-   selects `v145`.
-4. In Visual Studio Installer, check whether the matching C++ toolset is
-   installed. Then perform **Build > Rebuild Solution** and run the program.
-
-If the intended Visual Studio 2022 installation does not offer or support
-`v145`, the project is not build-ready in that installation as currently
-configured. Retargeting to `v143` would change the compiler/toolset used for
-all configurations and could introduce compiler or project-file differences.
-Make that change deliberately on a branch, then rebuild and test in the
-target Visual Studio version; this README-only change does not retarget it.
+A successful build with another Visual Studio version does not establish
+compatibility with Visual Studio 2022. Verify on the target installation.
 
 ## GitHub collaboration workflow
 
